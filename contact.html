@@ -1,62 +1,132 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-<title>Contact cv</title>    
+    <meta charset="UTF-8">
+    <title>Contact CV</title>
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        nav {
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
 </head>
-<body bgcolor="lightblue">
-<hr> 
-<center>     
-<a href="index.html">HOME</a>
-<a href="experience.html">PERSONAL EXPERIENCE</a>
-<a href="contact.html">CONTACTS</a>
-<a href="hobbies.html">HOBBIES</a>
-</center>
-<hr> 
+
+<body>
+<hr>
+
+<nav>
+    <a href="home.html">HOME</a>
+    <a href="experience.html">PERSONAL EXPERIENCE</a>
+    <a href="contact.html">CONTACTS</a>
+    <a href="hobbies.html">HOBBIES</a>
+</nav>
+<hr>
 <br>
+
 <h1>CONTACTS</h1>
-<b>Phone:</b>0745049296<br><br>
-<b>Tell:</b>+254745049296<br><br>
-<b>Whatsapp:</b>+254745049296<br><br>
-<b>Insagram:</b>officialvyone<br><br>
-<b>Location:</b>Kisii<br><br>
-<a href="vyone03@gmail.com">Email me</a>
+
+<p><b>Phone:</b> 0745049296</p>
+<p><b>Tel:</b> +254745049296</p>
+<p><b>WhatsApp:</b> +254745049296</p>
+<p><b>Instagram:</b> officialvyone</p>
+<p><b>Location:</b> Kisii</p>
+<p><a href="mailto:vyone03@gmail.com">Email me</a></p>
 <hr>
-<br>    
-<form>
-<div>
-<label1 for="Enter your name">Enter your Name:</label1><br>
-<input type="text"><br><br>  
-</div> 
-<div>
-<label for="E-mail address">E-mail address:</label><br> 
-<input type="text"><br><br>   
-</div> 
-<div>
-<label1 for="Message subect">Message Subject:</label1><br>
-<input type="text"><br><br>    
-</div>  
-<div>
-<label1 for="Enter your message">Enter your Message</label1><br>
-<textarea id="message" name="message" rows="6" cols="45"></textarea>    
-</div>
+<br>
+
+<form id="contactForm">
+
+    <div>
+        <label for="name">Enter your Name:</label><br>
+        <input type="text" id="name" name="name">
+        <br><br>
+    </div>
+
+    <div>
+        <label for="email">E-mail address:</label><br>
+        <input type="email" id="email" name="email">
+        <br><br>
+    </div>
+
+    <div>
+        <label for="subject">Message Subject:</label><br>
+        <input type="text" id="subject" name="subject">
+        <br><br>
+    </div>
+
+    <div>
+        <label for="message">Enter your Message:</label><br>
+        <textarea id="message" name="message" rows="6" cols="45"></textarea>
+    </div>
+    <br>
+
+    <div>
+        <input type="checkbox" id="copyEmail" name="copyEmail">
+        <label for="copyEmail">E-mail a copy of this message to your own address</label>
+    </div>
+    <br>
+
+    <button type="submit">Send</button>
 </form>
-<br>
-<div>
-<input type="checkbox">E-mail a copy of this message to your own address    
-</div>
-<br>
-<button>Send</button>
-<br>
-<br>
-<center><footer style="color:green;">&copy2026 Vyone Kemunto</footer></center>
-<br>
+
 <hr>
-<center>     
-<a href="index.html">HOME</a>
-<a href="experience.html">PERSONAL EXPERIENCE</a>
-<a href="contact.html">CONTACTS</a>
-<a href="hobbies.html">HOBBIES</a>
-</center>
-<hr> 
+<nav>
+    <a href="home.html">HOME</a>
+    <a href="experience.html">PERSONAL EXPERIENCE</a>
+    <a href="contact.html">CONTACTS</a>
+    <a href="hobbies.html">HOBBIES</a>
+</nav>
+<hr>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let subject = document.getElementById("subject").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    if (name === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    if (email === "") {
+        alert("Please enter your email address!");
+        return;
+    }
+
+    if (subject === "") {
+        alert("Please enter the message subject!");
+        return;
+    }
+
+    if (message === "") {
+        alert("Please enter your message!");
+        return;
+    }
+
+    let body = "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message;
+    let mailtoLink = "mailto:vyone03@gmail.com"
+        + "?subject=" + encodeURIComponent(subject)
+        + "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailtoLink;
+    this.reset();
+});
+</script>
+
 </body>
-</html>    
+</html>
